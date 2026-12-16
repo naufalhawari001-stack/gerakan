@@ -77,7 +77,6 @@ export default async function HomePage() {
         <AgendaSection 
           title={data.agenda?.title}
           slogan={data.agenda?.slogan}
-          link={data.agenda?.registrationLink}
         />
 
         {/* ACTION CTA: Elemen interaktif partisipasi rakyat */}
