@@ -14,7 +14,7 @@ export async function login(_: {error:string}, form: FormData) {
     const {data,error: roleError}=await db.rpc("membership_is_admin");
     if (roleError || data!==true) {await db.auth.signOut();return {error:"Akun tidak memiliki akses administrasi anggota."};}
   } catch {return {error:"Layanan login belum tersedia."};}
-  redirect("/admin/anggota");
+  redirect("/admin/pengajuan");
 }
 export async function logout() { const db=await membershipClient();await db.auth.signOut();redirect("/admin/anggota"); }
 export async function saveMember(raw: unknown):Promise<{id?:string; error?:string}> {
