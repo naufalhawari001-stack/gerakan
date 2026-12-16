@@ -16,7 +16,7 @@ export async function login(_: {error:string}, form: FormData) {
   } catch {return {error:"Layanan login belum tersedia."};}
   redirect("/admin/pengajuan");
 }
-export async function logout() { const db=await membershipClient();await db.auth.signOut();redirect("/admin/anggota"); }
+export async function logout() { const db=await membershipClient();await db.auth.signOut();redirect("/admin"); }
 export async function saveMember(raw: unknown):Promise<{id?:string; error?:string}> {
   try {
     const {db,authorized}=await membershipAdmin();
