@@ -20,7 +20,7 @@ export default function HeaderDetail({ isHomePage = false }: HeaderDetailProps) 
         <Link href="/" className="flex flex-col items-start transition-transform hover:scale-105 duration-300 group">
           <div className="relative h-10 md:h-12 w-40 md:w-56">
             <Image 
-              src="/gr-logo.png" 
+              src="/logo-gr.png" 
               alt="Gerakan Rakyat"
               fill
               className="object-contain object-left"

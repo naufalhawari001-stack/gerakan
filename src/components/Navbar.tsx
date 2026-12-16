@@ -17,7 +17,7 @@ export default function Navbar() {
         <Link href="/" className="flex flex-col items-start z-50 transition-all hover:scale-105 group">
           <div className="relative h-12 md:h-16 w-48 md:w-64">
             <Image 
-              src="/gr-logo.png" 
+              src="/logo-gr.png" 
               alt="Logo Gerakan Rakyat" 
               fill
               className="object-contain object-left drop-shadow-2xl"
