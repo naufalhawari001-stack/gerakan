@@ -1,0 +1,4 @@
+"use client";
+import { useActionState } from "react";
+import { login } from "./actions";
+export default function LoginForm(){const [state,action,pending]=useActionState(login,{error:""});return <form action={action} className="space-y-4"><label className="block text-sm font-semibold">Email admin<input className="mt-1 block w-full rounded-lg border border-gray-300 p-3" name="email" type="email" required autoComplete="username"/></label><label className="block text-sm font-semibold">Kata sandi<input className="mt-1 block w-full rounded-lg border border-gray-300 p-3" name="password" type="password" required autoComplete="current-password"/></label>{state.error&&<p className="text-sm text-red-700" role="alert">{state.error}</p>}<button disabled={pending} className="w-full bg-orange-700 text-white p-3 rounded-lg font-semibold disabled:opacity-50">{pending?"Memeriksa…":"Masuk"}</button></form>}
