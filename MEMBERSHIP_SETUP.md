@@ -30,6 +30,8 @@ Gunakan `NULL` sebagai scope hanya untuk admin pusat yang benar-benar berwenang 
 
 `npm ci`, `npx tsc --noEmit`, `node --test tests/membership-validation.test.mjs`, `npm run build` dengan konfigurasi proyek yang benar. Pengujian RLS dan upload terhadap Supabase staging tetap wajib.
 
+Untuk mengulang simulasi PostgreSQL lokal (tanpa kredensial atau akses jaringan ke Supabase), jalankan `npm install --no-save --package-lock=false @electric-sql/pglite@0.6.3`, lalu `node tests/membership-rls.local.mjs`. Skrip menggunakan database in-memory, pengguna dan wilayah sintetis, serta tiruan minimal fungsi Auth/Storage; menguji pembatasan wilayah, penolakan non-admin/anonim, constraint, audit, dan akses dokumen. Ini bukan pengganti uji Supabase staging.
+
 ## Tahap berikutnya
 
 Setelah dasar di-review: edit/penghapusan terkontrol dan kebijakan retensi, validasi isi file/kompresi, target resmi Excel per kabupaten/kota dan perhitungan kontribusi kecamatan, pencarian/filter, impor/ekspor terbatas dengan audit, dashboard agregat. Jangan tampilkan target atau progres bila target belum diimpor. Jangan mengekspos data pribadi kepada halaman publik.
