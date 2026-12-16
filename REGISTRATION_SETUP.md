@@ -1,9 +1,8 @@
-# Pendaftaran mandiri
-Rute publik /pendaftaran menggantikan tautan pendaftaran eksternal dan /admin/pengajuan menjadi kotak masuk admin. Data pengajuan dipisahkan dari anggota aktif. Tidak ada otomatisasi persetujuan atau penerbitan KTA. Pengajuan bukan bukti identitas terverifikasi.
+# Pendaftaran mandiri tanpa akun
+Rute /pendaftaran menampilkan formulir langsung. Tidak perlu email, OTP atau login calon anggota. /admin/pengajuan hanya untuk admin berwenang. Pengajuan belum merupakan anggota terverifikasi.
 
-Sebelum deployment:
-- Terapkan SQL supabase/setup/membership_applications.sql melalui migration Supabase MCP/CLI pada proyek khusus. Jangan terapkan ulang. Bucket privat, RLS, satu pengajuan per akun email; tidak ada SELECT publik, update/delete dari browser.
-- Atur Auth email confirmation, URL redirect https://www.gerakanrakyatbms.com/pendaftaran/konfirmasi dan domain preview yang digunakan; magic link PKCE harus dibuka di browser yang sama. Konfigurasi SMTP untuk pendaftar eksternal dan proteksi abuse/rate limit (CAPTCHA jika dipakai, integrasikan token dengan UI sebelum aktivasi). Jangan buka pengajuan sungguhan sebelum konfigurasi tersebut teruji.
-- Jalankan TypeScript, build, uji login email, validasi, upload file sintetis, akses admin dan pembatasan akun lain. Tidak mengandalkan data test asli.
-- Tetapkan prosedur koreksi/penghapusan, retensi, hak akses petugas, pemberitahuan privasi yang ditinjau organisasi, dan penanganan permintaan calon anggota sebelum mengumpulkan dokumen sungguhan.
-- Belum ada antivirus/validasi isi gambar di server, atau workflow persetujuan pemindahan ke tabel anggota aktif. Data hanya dapat diunduh oleh pihak berwenang; pengajuan dan foto tidak dipublikasikan.
+- Terapkan SQL membership_applications.sql lalu membership_direct_registration.sql pada proyek khusus (sudah diterapkan pada proyek gerakan-rakyat; jangan ulang). Deploy Edge Function membership-registration dengan verify_jwt=false; endpoint publik hanya menerima POST dan menggunakan secret service role internal, tidak pernah mengeksposnya. Validasi data, wilayah, format/ukuran dan signature dasar file, consent. Tidak ada akses baca/tulis langsung bagi pengunjung. Fungsi mengembalikan nomor referensi saja.
+- Batas global 100 percobaan per jam, perkiraan batas per-IP 8/jam (header gateway best-effort); hash HMAC bukan IP mentah dan baris rate-limit kedaluwarsa dibersihkan saat ada permintaan. Honeypot dan kontrol origin bukan autentikasi. CAPTCHA/WAF dapat ditambahkan jika penyalahgunaan terjadi. Jangan mengklaim identitas atau KTP terverifikasi.
+- File privat; hanya admin sesuai wilayah punya akses. Proses unggah sebelum insert, bersihkan file jika gagal. Belum ada antivirus, validasi gambar penuh, verifikasi identitas atau persetujuan ke anggota aktif. Pengajuan berulang dapat masuk; admin perlu review. Maksimal 5 MB per foto.
+- Tidak ada halaman lihat ulang/edit untuk calon anggota tanpa akun; gunakan nomor referensi untuk koreksi atau melengkapi dokumen. Tetapkan retensi dan prosedur penghapusan sebelum menggunakan data asli.
+- Uji preview dan deployment produksi dengan data sintetis. Jangan gunakan data pribadi sungguhan sebelum akses admin dan upload teruji.
