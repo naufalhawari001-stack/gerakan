@@ -1,4 +1,6 @@
 -- Administrative membership module. No seed data and no public access.
+create schema membership_private;
+revoke all on schema membership_private from public, anon, authenticated;
 create table public.membership_admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
   scope_prefix text check (scope_prefix is null or scope_prefix ~ '^[0-9]{2}([0-9]{2})?([0-9]{2})?$')
@@ -43,14 +45,14 @@ create table public.membership_audit (
   created_at timestamptz not null default now()
 );
 create function public.membership_is_admin() returns boolean
-language sql stable security definer set search_path = '' as $$
+language sql stable security invoker set search_path = '' as $$
   select exists (select 1 from public.membership_admins where user_id = (select auth.uid()));
 $$;
 create function public.membership_can_access(district text) returns boolean
-language sql stable security definer set search_path = '' as $$
+language sql stable security invoker set search_path = '' as $$
   select exists (select 1 from public.membership_admins where user_id = (select auth.uid()) and (scope_prefix is null or left(district, length(scope_prefix)) = scope_prefix));
 $$;
-create function public.membership_audit_change() returns trigger
+create function membership_private.membership_audit_change() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'DELETE' then
@@ -61,14 +63,16 @@ begin
   return new;
 end;
 $$;
-create trigger membership_audit_trigger after insert or update or delete on public.membership_members for each row execute function public.membership_audit_change();
+create trigger membership_audit_trigger after insert or update or delete on public.membership_members for each row execute function membership_private.membership_audit_change();
 alter table public.membership_admins enable row level security;
 alter table public.membership_districts enable row level security;
 alter table public.membership_members enable row level security;
 alter table public.membership_audit enable row level security;
 revoke all on public.membership_admins, public.membership_districts, public.membership_members, public.membership_audit from anon, authenticated;
-revoke all on function public.membership_is_admin(), public.membership_can_access(text), public.membership_audit_change() from public, anon, authenticated;
+revoke all on function public.membership_is_admin(), public.membership_can_access(text), membership_private.membership_audit_change() from public, anon, authenticated;
 grant execute on function public.membership_is_admin(), public.membership_can_access(text) to authenticated;
+grant select (user_id, scope_prefix) on public.membership_admins to authenticated;
+create policy membership_admin_self_read on public.membership_admins for select to authenticated using (user_id = (select auth.uid()));
 grant select on public.membership_districts to authenticated;
 grant select on public.membership_members to authenticated;
 grant insert (nik,full_name,whatsapp,birth_place,birth_date,gender,district_code,domicile_status,address,rt,rw,village,religion,marital_status,family_card,skip_photo,old_card,consent_recorded) on public.membership_members to authenticated;

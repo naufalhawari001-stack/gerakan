@@ -24,6 +24,8 @@ const create=(nik,code,name='TEST')=>`insert into public.membership_members(nik,
 async function denied(sql){await assert.rejects(()=>db.query(sql))}
 await as('authenticated',a); assert.equal((await db.query('select membership_is_admin() as allowed')).rows[0].allowed,true);
 assert.deepEqual((await db.query("select code from membership_region_options('regency','00')")).rows,[{code:'0011'}]);
+assert.deepEqual((await db.query('select user_id,scope_prefix from membership_admins')).rows,[{user_id:a,scope_prefix:'0011'}]);
+await denied("update membership_admins set scope_prefix=null");
 const memberA=(await db.query(create('0000000000000001','001101'))).rows[0].id;
 await denied(create('0000000000000002','002201'));await denied(create('0000000000000001','001101'));await denied(create('bad','001101'));await denied(`insert into membership_members(nik,full_name,district_code,domicile_status,consent_recorded) values('0000000000000003','TEST','001101','same',false)`);
 await denied(`update membership_members set full_name='Changed' where id='${memberA}'`);
