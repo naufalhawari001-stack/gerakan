@@ -1,0 +1,31 @@
+-- Public geographic reference only; source: Lampiran I Permendagri, Banyumas district codes 33.02.01–33.02.27.
+-- https://siha.kemkes.go.id/portal/files_upload/Permendagri_lampiran_i_kode_wilayah__1_.pdf#page=79
+INSERT INTO public.membership_districts (code, province_name, regency_name, district_name) VALUES
+('330201', 'Jawa Tengah', 'Kab. Banyumas', 'Lumbir'),
+('330202', 'Jawa Tengah', 'Kab. Banyumas', 'Wangon'),
+('330203', 'Jawa Tengah', 'Kab. Banyumas', 'Jatilawang'),
+('330204', 'Jawa Tengah', 'Kab. Banyumas', 'Rawalo'),
+('330205', 'Jawa Tengah', 'Kab. Banyumas', 'Kebasen'),
+('330206', 'Jawa Tengah', 'Kab. Banyumas', 'Kemranjen'),
+('330207', 'Jawa Tengah', 'Kab. Banyumas', 'Sumpiuh'),
+('330208', 'Jawa Tengah', 'Kab. Banyumas', 'Tambak'),
+('330209', 'Jawa Tengah', 'Kab. Banyumas', 'Somagede'),
+('330210', 'Jawa Tengah', 'Kab. Banyumas', 'Kalibagor'),
+('330211', 'Jawa Tengah', 'Kab. Banyumas', 'Banyumas'),
+('330212', 'Jawa Tengah', 'Kab. Banyumas', 'Patikraja'),
+('330213', 'Jawa Tengah', 'Kab. Banyumas', 'Purwojati'),
+('330214', 'Jawa Tengah', 'Kab. Banyumas', 'Ajibarang'),
+('330215', 'Jawa Tengah', 'Kab. Banyumas', 'Gumelar'),
+('330216', 'Jawa Tengah', 'Kab. Banyumas', 'Pekuncen'),
+('330217', 'Jawa Tengah', 'Kab. Banyumas', 'Cilongok'),
+('330218', 'Jawa Tengah', 'Kab. Banyumas', 'Karanglewas'),
+('330219', 'Jawa Tengah', 'Kab. Banyumas', 'Sokaraja'),
+('330220', 'Jawa Tengah', 'Kab. Banyumas', 'Kembaran'),
+('330221', 'Jawa Tengah', 'Kab. Banyumas', 'Sumbang'),
+('330222', 'Jawa Tengah', 'Kab. Banyumas', 'Baturraden'),
+('330223', 'Jawa Tengah', 'Kab. Banyumas', 'Kedungbanteng'),
+('330224', 'Jawa Tengah', 'Kab. Banyumas', 'Purwokerto Selatan'),
+('330225', 'Jawa Tengah', 'Kab. Banyumas', 'Purwokerto Barat'),
+('330226', 'Jawa Tengah', 'Kab. Banyumas', 'Purwokerto Timur'),
+('330227', 'Jawa Tengah', 'Kab. Banyumas', 'Purwokerto Utara')
+ON CONFLICT (code) DO NOTHING;
