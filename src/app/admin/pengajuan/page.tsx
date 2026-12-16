@@ -18,7 +18,7 @@ function Detail({label,value}:{label:string;value:unknown}){return <div classNam
 export default async function Inbox({searchParams}:{searchParams:Promise<{page?:string;district?:string}>}){
  const params=await searchParams;const parsed=Number(params.page??"1"),page=Number.isSafeInteger(parsed)&&parsed>0&&parsed<100000?parsed:1;
  const {db,user,authorized}=await membershipAdmin();
- if(!user||!authorized)redirect("/admin/anggota");
+ if(!user||!authorized)redirect("/admin");
  const {data:scope,error:scopeError}=await db.from("membership_admins").select("scope_prefix").eq("user_id",user.id).single();
  if(scopeError||!scope)return <main className="p-8">Hak akses tidak dapat diperiksa.</main>;
  const prefix=scope.scope_prefix as string|null;
