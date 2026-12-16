@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { Inbox, UsersRound, UserRoundPlus, ExternalLink, ShieldCheck, LogOut, ChevronRight } from "lucide-react";
+import { Inbox, UsersRound, UserRoundPlus, ExternalLink, ShieldCheck, LogOut, ChevronRight, BarChart3, History } from "lucide-react";
 import { logout } from "./anggota/actions";
-type Active = "inbox"|"members"|"manual";
+type Active = "inbox"|"members"|"manual"|"statistics"|"activity";
 const navigation = [
  {id:"inbox",label:"Pengajuan masuk",href:"/admin/pengajuan",icon:Inbox},
  {id:"members",label:"Daftar anggota",href:"/admin/anggota?tab=list",icon:UsersRound},
  {id:"manual",label:"Tambah anggota",href:"/admin/anggota",icon:UserRoundPlus},
+ {id:"statistics",label:"Statistik pendataan",href:"/admin/statistik",icon:BarChart3},
+ {id:"activity",label:"Aktivitas admin",href:"/admin/aktivitas",icon:History},
 ] as const;
 export default function AdminShell({active,email,scope,children}:{active:Active;email:string;scope:string|null;children:React.ReactNode}){
  const scopeLabel=scope==="3302"?"Kabupaten Banyumas":scope?("Wilayah "+scope):"Seluruh wilayah";

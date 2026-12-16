@@ -13,6 +13,7 @@ export async function login(_: {error:string}, form: FormData) {
     if (error) return {error:"Login gagal. Periksa kredensial atau hubungi administrator."};
     const {data,error: roleError}=await db.rpc("membership_is_admin");
     if (roleError || data!==true) {await db.auth.signOut();return {error:"Akun tidak memiliki akses administrasi anggota."};}
+    await db.rpc("membership_record_activity",{action_name:"LOGIN"});
   } catch {return {error:"Layanan login belum tersedia."};}
   redirect("/admin/pengajuan");
 }
