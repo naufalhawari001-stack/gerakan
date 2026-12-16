@@ -1,14 +1,14 @@
-import { UserPlus, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 // 1. DAFTARKAN TIPE DATA (INTERFACE)
 interface AgendaSectionProps {
   title?: string;
   slogan?: string;
-  link?: string;
 }
 
 // 2. TERAPKAN TIPE DATA PADA KOMPONEN
-export default function AgendaSection({ title, slogan, link }: AgendaSectionProps) {
+export default function AgendaSection({ title, slogan }: AgendaSectionProps) {
   return (
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-8">
@@ -30,14 +30,13 @@ export default function AgendaSection({ title, slogan, link }: AgendaSectionProp
             </div>
 
             <div className="flex flex-col items-center lg:items-end">
-              <a 
-                href={link || "#"} 
-                target="_blank"
+              <Link
+                href="/pendaftaran"
                 className="bg-[#FF4500] hover:bg-white hover:text-black text-white px-10 py-6 rounded-2xl font-black uppercase tracking-widest flex items-center gap-4 transition-all duration-500 shadow-2xl group/btn"
               >
                 Daftar Sekarang
                 <ArrowRight className="group-hover/btn:translate-x-2 transition-transform" />
-              </a>
+              </Link>
               <p className="mt-6 text-gray-500 text-[10px] font-black uppercase tracking-[0.3em]">
                 *Terbuka untuk seluruh warga banyumas
               </p>
