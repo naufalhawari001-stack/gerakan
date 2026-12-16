@@ -11,22 +11,19 @@ export default function Navbar() {
 
   return (
     <header className="absolute top-0 left-0 w-full z-50">
-      <nav className="max-w-[1440px] mx-auto flex items-center px-8 py-8">
+      <nav className="max-w-[1440px] mx-auto flex items-center px-6 sm:px-8 py-3 md:py-4">
         
         {/* 1. LOGO SECTION - Diperbesar agar gagah */}
-        <Link href="/" className="flex flex-col items-start z-50 transition-all hover:scale-105 group">
-          <div className="relative h-12 md:h-16 w-48 md:w-64">
+        <Link href="/" className="flex shrink-0 items-center z-50 transition-transform hover:scale-105">
+          <div className="relative h-24 w-24 md:h-28 md:w-28">
             <Image 
               src="/logo-gr.png" 
               alt="Logo Gerakan Rakyat" 
               fill
-              className="object-contain object-left drop-shadow-2xl"
+              className="object-contain" sizes="(min-width: 768px) 112px, 96px"
               priority
             />
           </div>
-          <span className="text-white text-[10px] md:text-xs font-black tracking-[0.5em] uppercase mt-2 ml-1 opacity-90 group-hover:text-orange-400 transition-colors">
-            Banyumas
-          </span>
         </Link>
         
         {/* 2. MENU LINKS */}

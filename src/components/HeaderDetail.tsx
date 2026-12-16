@@ -14,22 +14,19 @@ export default function HeaderDetail({ isHomePage = false }: HeaderDetailProps) 
 
   return (
     <header className="w-full bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-md">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-20 md:h-24 flex items-center justify-between font-sans">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-24 md:h-28 flex items-center justify-between font-sans">
         
         {/* 1. LOGO SECTION */}
-        <Link href="/" className="flex flex-col items-start transition-transform hover:scale-105 duration-300 group">
-          <div className="relative h-10 md:h-12 w-40 md:w-56">
+        <Link href="/" className="flex shrink-0 items-center transition-transform hover:scale-105 duration-300">
+          <div className="relative h-24 w-24 md:h-28 md:w-28">
             <Image 
               src="/logo-gr.png" 
               alt="Gerakan Rakyat"
               fill
-              className="object-contain object-left"
+              className="object-contain" sizes="(min-width: 768px) 112px, 96px"
               priority
             />
           </div>
-          <span className="text-gray-400 text-[9px] md:text-[10px] font-black tracking-[0.4em] uppercase ml-1 mt-1 transition-colors group-hover:text-orange-600">
-            Banyumas
-          </span>
         </Link>
 
         {/* 2. NAVIGATION MENU */}
