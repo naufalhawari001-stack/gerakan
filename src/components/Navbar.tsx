@@ -20,7 +20,7 @@ export default function Navbar() {
               src="/logo-gr.png" 
               alt="Logo Gerakan Rakyat" 
               fill
-              className="object-contain" sizes="(min-width: 768px) 112px, 96px"
+              className="object-contain brightness-0 invert" sizes="(min-width: 768px) 112px, 96px"
               priority
             />
           </div>
